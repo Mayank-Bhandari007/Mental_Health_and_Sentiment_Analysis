@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}MindWell Monitor | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">TEXT + COMPUTER VISION</p>
+    <h1>Understand your wellness patterns with thoughtful check-ins.</h1>
+    <p class="lead">Analyze the tone of written journal entries and optionally estimate visible facial-expression categories from a photo or live camera frame.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('register') }}">Get started</a>
+      <a class="button secondary" href="{{ url_for('login') }}">I already have an account</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="orb">✦</div>
+    <div class="mini-card"><strong>Text check-in</strong><span>Positive · Neutral · Negative tone</span></div>
+    <div class="mini-card"><strong>Camera check-in</strong><span>Visible expression estimate</span></div>
+    <div class="mini-card"><strong>Your history</strong><span>Private, consent-based records</span></div>
+  </div>
+</section>
+<section class="notice">
+  <strong>A note about responsible use</strong>
+  Facial expressions and text sentiment do not reliably reveal a person's inner feelings or mental-health status. This app is for reflection and general wellness tracking, not diagnosis, screening, or emergency monitoring.
+</section>
+{% endblock %}

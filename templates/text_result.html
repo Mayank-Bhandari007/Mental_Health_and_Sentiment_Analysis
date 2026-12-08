@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Text analysis result{% endblock %}
+{% block content %}
+<section class="result-page panel">
+  <p class="eyebrow">TEXT ANALYSIS</p><h1>Your text result</h1>
+  <div class="big-result">{{ result.label }}</div>
+  <p>VADER compound score: <strong>{{ result.score }}</strong></p>
+  <p class="muted">This score estimates the tone of the words you entered. It does not measure your mental health or establish how you actually feel.</p>
+  <h2>Score breakdown</h2>
+  <div class="score-list">
+    {% for key, value in result.details.items() %}
+      <div><span>{{ key|title }}</span><strong>{{ "%.3f"|format(value) }}</strong></div>
+    {% endfor %}
+  </div>
+  {% if saved %}<p class="flash success">Result saved to your history.</p>{% else %}<p class="muted">This result was not saved.</p>{% endif %}
+  <a class="button" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+{% endblock %}

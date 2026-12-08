@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Your history{% endblock %}
+{% block content %}
+<div class="page-heading row-between"><div><p class="eyebrow">YOUR RECORDS</p><h1>Analysis history</h1><p class="muted">Only results you chose to save appear here.</p></div></div>
+<section class="panel">
+{% if entries %}
+<div class="table-scroll"><table><thead><tr><th>Type</th><th>Result</th><th>Score</th><th>Date</th></tr></thead><tbody>
+{% for entry in entries %}<tr><td>{{ entry.entry_type|title }}</td><td>{{ entry.result_label }}</td><td>{{ entry.score if entry.score is not none else "—" }}</td><td>{{ entry.created_at.strftime("%d %b %Y %H:%M") }}</td></tr>{% endfor %}
+</tbody></table></div>
+<form method="post" action="{{ url_for('delete_history') }}" onsubmit="return confirm('Delete all your saved history?');">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button danger" type="submit">Delete my history</button>
+</form>
+{% else %}<p class="muted">Your history is empty.</p>{% endif %}
+</section>
+{% endblock %}
