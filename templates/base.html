@@ -6,6 +6,16 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{% block title %}MindWell Monitor{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RL1LLR32Y1');
+</script>
+
 </head>
 <body>
 <header class="topbar">
